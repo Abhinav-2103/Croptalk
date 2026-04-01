@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop Talk – AI Farming Assistant | Powered by Google Gemini</title>
+  <meta name="description"
+    content="Crop Talk is an AI-powered farming assistant for Indian farmers. Get crop disease diagnosis, soil analysis, and farming advice in 9 languages using Google Gemini AI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <div class="bg-mesh"></div>
+  <div id="particles"></div>
+
+  <div class="app">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">
+        <div class="logo-icon">🌾</div>
+        <div>
+          <div class="logo-text">Crop Talk</div>
+          <div class="logo-sub">AI Farming Assistant · Powered by Google Gemini</div>
+        </div>
+      </div>
+      <div class="header-stats">
+        <div class="header-stat"><span class="dot dot-green"></span> Gemini 2.0 Flash</div>
+        <div class="header-stat"><span class="dot dot-gold"></span> 9 Languages</div>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+      <h1 id="heroTitle">🌱 Your AI Farming Companion</h1>
+      <p id="heroDesc">Ask questions about crop diseases, soil health, pest control, and farming techniques — powered by
+        Google Gemini AI</p>
+      <div class="hero-badges">
+        <div class="hero-badge" id="heroBadge1">🧠 <strong>Gemini Vision</strong> Image Analysis</div>
+        <div class="hero-badge" id="heroBadge2">🎙️ <strong>Voice</strong> Input in 9 Languages</div>
+        <div class="hero-badge" id="heroBadge3">🌍 <strong>140M+</strong> Indian Farmers</div>
+        <div class="hero-badge" id="heroBadge4">🧪 <strong>Soil</strong> Health Analysis</div>
+      </div>
+    </div>
+
+    <!-- API Key -->
+    <div class="api-section" id="apiSection">
+      <div class="api-label">🔑 <span id="apiLabelText">Gemini API Key</span></div>
+      <input type="password" class="api-input" id="apiKeyInput" placeholder="Enter your Gemini API key (AIza...)">
+      <button class="api-save-btn" onclick="saveApiKey()">Save Key</button>
+      <div class="api-status missing" id="apiStatus">⚠ No key set</div>
+      <div class="api-change" onclick="document.getElementById('apiSection').classList.remove('api-connected')" style="display:none">🔄 Change Key</div>
+    </div>
+
+    <!-- Weather Widget -->
+    <div class="weather-widget" id="weatherWidget">
+      <div class="weather-icon" id="weatherIcon">☀️</div>
+      <div class="weather-info">
+        <div class="weather-temp" id="weatherTemp">--°C</div>
+        <div class="weather-detail" id="weatherDetail">Loading weather data...</div>
+      </div>
+      <div class="weather-tip" id="weatherTip">💡 Weather-based farming tip will appear here</div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tab-bar">
+      <button class="tab-btn active" id="tabDiagnose" onclick="switchTab('diagnose',this)">🩺 Crop Doctor</button>
+      <button class="tab-btn" id="tabSoil" onclick="switchTab('soil',this)">🧪 Soil Analysis</button>
+      <button class="tab-btn" id="tabCalendar" onclick="switchTab('calendar',this)">📅 Crop Calendar</button>
+      <button class="tab-btn" id="tabMarket" onclick="switchTab('market',this)">📊 Market Advisor</button>
+    </div>
+
+    <!-- ═══════════════ TAB: CROP DOCTOR ═══════════════ -->
+    <div class="tab-panel active" id="panel-diagnose">
+
+      <!-- Language -->
+      <div class="selector-row">
+        <span class="selector-label">🌐 Language:</span>
+        <button class="pill-btn active" data-lang="en" onclick="setLang(this)">English</button>
+        <button class="pill-btn" data-lang="hi" onclick="setLang(this)">हिंदी</button>
+        <button class="pill-btn" data-lang="ta" onclick="setLang(this)">தமிழ்</button>
+        <button class="pill-btn" data-lang="te" onclick="setLang(this)">తెలుగు</button>
+        <button class="pill-btn" data-lang="kn" onclick="setLang(this)">ಕನ್ನಡ</button>
+        <button class="pill-btn" data-lang="mr" onclick="setLang(this)">मराठी</button>
+        <button class="pill-btn" data-lang="pa" onclick="setLang(this)">ਪੰਜਾਬੀ</button>
+        <button class="pill-btn" data-lang="bn" onclick="setLang(this)">বাংলা</button>
+        <button class="pill-btn" data-lang="gu" onclick="setLang(this)">ગુજરાતી</button>
+      </div>
+
+      <!-- Crop -->
+      <div class="selector-row">
+        <span class="selector-label" id="cropLabel">🌱 Crop:</span>
+        <button class="pill-btn crop-btn active" data-crop="general" onclick="setCrop(this)">🌾 General</button>
+        <button class="pill-btn crop-btn" data-crop="wheat" onclick="setCrop(this)">🌾 Wheat</button>
+        <button class="pill-btn crop-btn" data-crop="rice" onclick="setCrop(this)">🍚 Rice</button>
+        <button class="pill-btn crop-btn" data-crop="cotton" onclick="setCrop(this)">🌿 Cotton</button>
+        <button class="pill-btn crop-btn" data-crop="sugarcane" onclick="setCrop(this)">🎋 Sugarcane</button>
+        <button class="pill-btn crop-btn" data-crop="tomato" onclick="setCrop(this)">🍅 Tomato</button>
+        <button class="pill-btn crop-btn" data-crop="maize" onclick="setCrop(this)">🌽 Maize</button>
+        <button class="pill-btn crop-btn" data-crop="potato" onclick="setCrop(this)">🥔 Potato</button>
+      </div>
+
+      <!-- Quick -->
+      <div class="chips">
+        <div class="chip" onclick="setQuestion(this)">My crop leaves are turning yellow</div>
+        <div class="chip" onclick="setQuestion(this)">Brown spots on leaves</div>
+        <div class="chip" onclick="setQuestion(this)">Best fertilizer for my crop</div>
+        <div class="chip" onclick="setQuestion(this)">How to increase yield</div>
+        <div class="chip" onclick="setQuestion(this)">Pest infestation treatment</div>
+        <div class="chip" onclick="setQuestion(this)">When to irrigate</div>
+        <div class="chip" onclick="setQuestion(this)">Organic farming advice</div>
+      </div>
+
+      <!-- Input Grid -->
+      <div class="grid-2">
+        <!-- Voice -->
+        <div class="glass-card">
+          <div class="card-header">
+            <div class="card-icon icon-green">🎙️</div>
+            <div>
+              <div class="card-title">Voice Input</div>
+              <div class="card-sub">Speak your question</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <div class="mic-btn" id="micBtn" onclick="toggleMic()">🎙️</div>
+            <div class="mic-status" id="micStatus">Tap to speak</div>
+            <div class="transcript-box" id="transcriptBox">
+              <span style="color:var(--mist);font-style:italic">Your spoken question will appear here...</span>
+            </div>
+          </div>
+        </div>
+        <!-- Image -->
+        <div class="glass-card">
+          <div class="card-header">
+            <div class="card-icon icon-gold">📸</div>
+            <div>
+              <div class="card-title">Crop Image</div>
+              <div class="card-sub">Upload for Gemini Vision analysis</div>
+            </div>
+          </div>
+          <div class="image-drop" id="imageDrop" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)"
+            ondrop="handleDrop(event)">
+            <input type="file" id="imageInput" accept="image/*" onchange="handleImageFile(event)">
+            <div id="dropContent">
+              <div class="drop-icon">📷</div>
+              <div class="drop-text"><strong>Click or drag</strong> a photo of your crop<br><span
+                  style="font-size:.7rem">JPG, PNG, WEBP — Gemini Vision will analyze it</span></div>
+            </div>
+            <img class="preview-img" id="previewImg" alt="Crop preview">
+          </div>
+          <button class="remove-img" id="removeImgBtn" onclick="removeImage()">✕ Remove Image</button>
+        </div>
+        <!-- Text -->
+        <div class="glass-card grid-full">
+          <div class="card-header">
+            <div class="card-icon" style="background:rgba(116,198,157,0.2)">✏️</div>
+            <div>
+              <div class="card-title">Type Your Question</div>
+              <div class="card-sub">Describe your farming problem</div>
+            </div>
+          </div>
+          <textarea class="question-input" id="questionInput"
+            placeholder="e.g. My wheat crop leaves are turning yellow and I see white powder on them. What disease is this?"
+            rows="3"></textarea>
+        </div>
+      </div>
+
+      <button class="ask-btn" id="askBtn" onclick="askGemini()">
+        <span id="askBtnIcon">🧠</span>
+        <span id="askBtnText">Ask Gemini AI</span>
+      </button>
+    </div>
+
+    <!-- ═══════════════ TAB: SOIL ANALYSIS ═══════════════ -->
+    <div class="tab-panel" id="panel-soil">
+      <div class="glass-card">
+        <div class="card-header">
+          <div class="card-icon icon-blue">🧪</div>
+          <div>
+            <div class="card-title" id="soilTitle">AI Soil Health Analysis</div>
+            <div class="card-sub" id="soilSub">Enter your soil test values — Gemini AI will analyze</div>
+          </div>
+        </div>
+        <div class="soil-grid">
+          <div class="soil-field"><label id="lblSoilPH">Soil pH</label><input type="number" id="soilPH"
+              placeholder="e.g. 6.5" step="0.1" min="0" max="14"></div>
+          <div class="soil-field"><label id="lblSoilN">Nitrogen (kg/ha)</label><input type="number" id="soilN"
+              placeholder="e.g. 280"></div>
+          <div class="soil-field"><label id="lblSoilP">Phosphorus (kg/ha)</label><input type="number" id="soilP"
+              placeholder="e.g. 22"></div>
+          <div class="soil-field"><label id="lblSoilK">Potassium (kg/ha)</label><input type="number" id="soilK"
+              placeholder="e.g. 150"></div>
+          <div class="soil-field"><label id="lblSoilOC">Organic Carbon (%)</label><input type="number" id="soilOC"
+              placeholder="e.g. 0.65" step="0.01"></div>
+          <div class="soil-field">
+            <label id="lblSoilType">Soil Type</label>
+            <select id="soilType">
+              <option value="">Select soil type</option>
+              <option>Alluvial</option>
+              <option>Black (Regur)</option>
+              <option>Red</option>
+              <option>Laterite</option>
+              <option>Sandy</option>
+              <option>Clay</option>
+              <option>Loamy</option>
+            </select>
+          </div>
+          <div class="soil-field"><label id="lblSoilCrop">Crop to Grow</label><input type="text" id="soilCrop"
+              placeholder="e.g. Wheat"></div>
+          <div class="soil-field"><label id="lblSoilLoc">Location/State</label><input type="text" id="soilLocation"
+              placeholder="e.g. Punjab"></div>
+        </div>
+        <button class="ask-btn" style="margin-top:18px" onclick="askSoilAnalysis()">
+          <span id="soilBtnIcon">🧪</span>
+          <span id="soilBtnText">Analyze Soil with Gemini</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══════════════ TAB: CROP CALENDAR ═══════════════ -->
+    <div class="tab-panel" id="panel-calendar">
+      <div class="glass-card">
+        <div class="card-header">
+          <div class="card-icon icon-green">📅</div>
+          <div>
+            <div class="card-title" id="calTitle">AI Crop Calendar Generator</div>
+            <div class="card-sub" id="calSub">Gemini creates a personalized seasonal planting guide</div>
+          </div>
+        </div>
+        <div class="soil-grid">
+          <div class="soil-field"><label id="lblCalCrop">Your Crop</label><input type="text" id="calCrop"
+              placeholder="e.g. Wheat, Rice, Tomato"></div>
+          <div class="soil-field"><label id="lblCalRegion">Your State/Region</label><input type="text" id="calRegion"
+              placeholder="e.g. Haryana, Tamil Nadu"></div>
+          <div class="soil-field"><label id="lblCalSize">Farm Size (acres)</label><input type="number" id="calSize"
+              placeholder="e.g. 5"></div>
+          <div class="soil-field">
+            <label id="lblCalIrrigation">Irrigation Type</label>
+            <select id="calIrrigation">
+              <option value="">Select</option>
+              <option>Rainfed</option>
+              <option>Canal</option>
+              <option>Borewell</option>
+              <option>Drip</option>
+              <option>Sprinkler</option>
+            </select>
+          </div>
+        </div>
+        <button class="ask-btn" style="margin-top:18px" onclick="askCropCalendar()">
+          <span id="calBtnIcon">📅</span>
+          <span id="calBtnText">Generate Calendar with Gemini</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══════════════ TAB: MARKET ADVISOR ═══════════════ -->
+    <div class="tab-panel" id="panel-market">
+      <div class="glass-card">
+        <div class="card-header">
+          <div class="card-icon icon-gold">📊</div>
+          <div>
+            <div class="card-title" id="mktTitle">AI Market Price Advisor</div>
+            <div class="card-sub" id="mktSub">Gemini advises on pricing, selling, and market trends</div>
+          </div>
+        </div>
+        <div class="soil-grid">
+          <div class="soil-field"><label id="lblMktCrop">Crop Name</label><input type="text" id="mktCrop"
+              placeholder="e.g. Wheat, Onion"></div>
+          <div class="soil-field"><label id="lblMktQty">Quantity (quintals)</label><input type="number" id="mktQty"
+              placeholder="e.g. 50"></div>
+          <div class="soil-field"><label id="lblMktMandi">Your Mandi/Market</label><input type="text" id="mktMandi"
+              placeholder="e.g. Azadpur Mandi, Delhi"></div>
+          <div class="soil-field"><label id="lblMktPrice">Current Price (₹/quintal)</label><input type="number"
+              id="mktPrice" placeholder="e.g. 2200"></div>
+        </div>
+        <button class="ask-btn" style="margin-top:18px" onclick="askMarketAdvice()">
+          <span id="mktBtnIcon">📊</span>
+          <span id="mktBtnText">Get Market Advice from Gemini</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Error -->
+    <div class="error-msg" id="errorMsg"></div>
+
+    <!-- Response Section (shared by all tabs) -->
+    <div class="response-section" id="responseSection">
+      <div class="response-header">
+        <div class="response-header-left">
+          <div class="gemini-badge">GEMINI AI</div>
+          <div class="response-label" id="responseLabel">AI FARMING ADVICE</div>
+        </div>
+        <div class="response-actions">
+          <button class="action-btn" onclick="copyResponse()">📋 Copy</button>
+          <button class="action-btn" id="ttsBtn" onclick="toggleTTS()">🔊 <span id="ttsBtnText">Listen</span></button>
+        </div>
+      </div>
+      <div class="response-body">
+        <div class="response-text" id="responseText"></div>
+      </div>
+    </div>
+
+    <!-- History -->
+    <div class="history-section" id="historySection" style="display:none">
+      <div class="history-label">Previous Questions</div>
+      <div id="historyList"></div>
+    </div>
+
+    <div class="footer">
+      CROP TALK · AI FARMING ASSISTANT · BUILT WITH GOOGLE GEMINI API · FOR 140M+ FARMERS OF BHARAT 🇮🇳
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
