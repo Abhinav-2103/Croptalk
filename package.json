@@ -1,0 +1,24 @@
+{
+  "name": "croptalk",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "dev": "vite",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Abhinav-2103/Croptalk.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Abhinav-2103/Croptalk/issues"
+  },
+  "homepage": "https://github.com/Abhinav-2103/Croptalk#readme",
+  "devDependencies": {
+    "vite": "^8.0.3"
+  }
+}

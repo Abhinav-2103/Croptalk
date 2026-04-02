@@ -4,7 +4,7 @@
 // ══════════════════════════════════════════════
 
 // ── STATE ──
-let apiKey = localStorage.getItem('croptalk_apikey') || '';
+let apiKey = import.meta.env.VITE_GEMINI_API_KEY || '';
 let selectedLang = 'en';
 let selectedCrop = 'general';
 let isRecording = false;
@@ -463,9 +463,9 @@ async function callGemini(promptText, useImage = false) {
   if (!apiKey) throw new Error('Please set your Gemini API key first.');
   const parts = [{ text: promptText }];
   if (useImage && imageBase64) {
-    parts.push({ inline_data: { mime_type: imageType || 'image/jpeg', data: imageBase64 } });
+    parts.push({ inlineData: { mimeType: imageType || 'image/jpeg', data: imageBase64 } });
   }
-  const model = (useImage && imageBase64) ? 'gemini-1.5-flash' : 'gemini-2.0-flash';
+  const model = 'gemini-2.5-flash';
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
   const res = await fetch(url, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -763,3 +763,23 @@ document.getElementById('questionInput').addEventListener('keydown', e => { if (
 renderHistory();
 applyTranslations();
 speechSynth.onvoiceschanged = () => { speechSynth.getVoices(); };
+
+// ── WINDOW EXPORTS FOR HTML ONCLICK ──
+window.saveApiKey = saveApiKey;
+window.switchTab = switchTab;
+window.setLang = setLang;
+window.setCrop = setCrop;
+window.setQuestion = setQuestion;
+window.toggleMic = toggleMic;
+window.handleDragOver = handleDragOver;
+window.handleDragLeave = handleDragLeave;
+window.handleDrop = handleDrop;
+window.handleImageFile = handleImageFile;
+window.removeImage = removeImage;
+window.askGemini = askGemini;
+window.askSoilAnalysis = askSoilAnalysis;
+window.askCropCalendar = askCropCalendar;
+window.askMarketAdvice = askMarketAdvice;
+window.copyResponse = copyResponse;
+window.toggleTTS = toggleTTS;
+window.loadHistory = loadHistory;
